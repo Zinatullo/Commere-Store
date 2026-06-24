@@ -1,5 +1,6 @@
+import 'package:commerce/ui/Home.dart';
 import 'package:flutter/material.dart';
-import 'ui/header.dart';
+import 'ui/Appbar.dart';
 
 void main() {
   runApp(const MyApp());
@@ -25,9 +26,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       appBar: Header(),
-      body: Center(
-        child: Text('Контент страницы под кастомным хедером'),
-      ),
+      body: Home()
     );
   }
 }
