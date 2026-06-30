@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 class ProfileAppBar extends StatelessWidget {
   const ProfileAppBar({super.key});
@@ -15,12 +14,11 @@ class ProfileAppBar extends StatelessWidget {
             // Аватарка в круглой рамке
             ClipRRect(
               borderRadius: BorderRadius.circular(22),
-              child: SvgPicture.asset(
-                'images/william.svg',
-                width: 44,
-                height: 44,
+              child: Image.asset(
+                'images/william.png', // Проверь, чтобы имя совпадало один в один
+                width: 40,
+                height: 40,
                 fit: BoxFit.cover,
-                // colorFilter: null, // Можно убрать, если не перекрашиваете
               ),
             ),
             const SizedBox(width: 12),
@@ -48,12 +46,12 @@ class ProfileAppBar extends StatelessWidget {
               ),
             ),
             Container(
-              decoration:  BoxDecoration(
+              decoration: BoxDecoration(
                 color: Colors.grey[300], // Твой серый фон
                 shape: BoxShape.circle,
               ),
               child: IconButton(
-                icon:  Icon(
+                icon: Icon(
                   Icons.favorite,
                   color: Colors.grey[600],
                 ), // Изменил на белый, чтобы на сером фоне было видно!

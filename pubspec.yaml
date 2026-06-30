@@ -35,6 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.3.0
+  dio: ^5.9.2
 
 dev_dependencies:
   flutter_test:
@@ -56,4 +57,17 @@ flutter:
 
   # Добавляем картинку в проект:
   assets:
-    - images/william.svg
+    - images/william.png
+    - images/black_girl.png
+    -images/airpods.jpg
+    -images/bagpack.jpeg
+    -images/cup.jpeg
+    -images/deskp-mat.jpeg
+    -images/hoodie.jpg
+    -images/jacket.jpg
+    -images/nike.jpg
+    -images/tv.jpg
+    -images/watch.jpg
+    -images/sunglasses.jpeg
+    -images/mug.jpeg
+    -images/keyboard.jpeg

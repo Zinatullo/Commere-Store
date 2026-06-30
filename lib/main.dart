@@ -1,6 +1,7 @@
-import 'package:commerce/ui/Home.dart';
+import 'package:commerce/ui/home.dart';
 import 'package:flutter/material.dart';
 import 'ui/Appbar.dart';
+
 
 void main() {
   runApp(const MyApp());
@@ -14,7 +15,6 @@ class MyApp extends StatelessWidget {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
       home: HomeScreen(),
-      
     );
   }
 }
@@ -24,9 +24,10 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      appBar: Header(),
-      body: Home()
+    // УБРАЛИ const отсюда, так как тело (Home) содержит динамический слайдер!
+    return Scaffold( 
+      appBar: const Header(), // const можно оставить только тут, если AppBar статичен
+      body: const Home(),    
     );
   }
 }
