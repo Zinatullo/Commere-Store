@@ -1,7 +1,6 @@
 import 'package:commerce/widgets/home/BannerSlide.dart';
 import 'package:flutter/material.dart';
 import 'package:commerce/widgets/home/Home_Cards.dart';
-import 'package:commerce/widgets/home/featured.dart';
 import 'package:commerce/widgets/home/search_bar.dart';
 
 class Home extends StatelessWidget {
@@ -9,8 +8,10 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
       backgroundColor: Colors.white, 
+
       body: SafeArea(
         child: SingleChildScrollView( // <-- Добавили скролл, чтобы разметка не падала при DevTools
           physics: const BouncingScrollPhysics(),
@@ -33,8 +34,7 @@ class Home extends StatelessWidget {
               ),
               
               const SizedBox(height: 22),
-              Featured(),
-              const SizedBox(height: 22),
+
                 
                 
                 // Твои карточки. 
@@ -49,6 +49,25 @@ class Home extends StatelessWidget {
           ),
         ),
       ),
+      // bottomNavigationBar: BottomNavigationBar(
+      //   type: BottomNavigationBarType.fixed,
+      //   backgroundColor: Colors.white,
+      //   selectedItemColor: const Color(0xff6055D8),
+      //   unselectedItemColor: const Color(0xff9E9E9E),
+      //   onTap: (index){
+      //     if (index == 1) {
+      //       Navigator.push(
+      //         context,
+      //         PageRouteBuilder(
+      //           pageBuilder:(context,animation,secondaryAnimation)=>
+      //           const 
+                
+      //         )
+      //       );
+      //     }
+      //   },
+
+      // ),
     );
   }
 }

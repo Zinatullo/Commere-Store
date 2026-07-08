@@ -57,17 +57,17 @@ flutter:
 
   # Добавляем картинку в проект:
   assets:
-    - images/william.png
-    - images/black_girl.png
-    -images/airpods.jpg
-    -images/bagpack.jpeg
-    -images/cup.jpeg
-    -images/deskp-mat.jpeg
-    -images/hoodie.jpg
-    -images/jacket.jpg
-    -images/nike.jpg
-    -images/tv.jpg
-    -images/watch.jpg
-    -images/sunglasses.jpeg
-    -images/mug.jpeg
-    -images/keyboard.jpeg
+     - images/william.png
+     - images/black_girl.png
+     - images/airpods.jpg
+     - images/bagpack.jpeg
+     - images/cap.jpeg
+     - images/desk-mat.jpeg
+     - images/hoodie.jpg
+     - images/jacket.jpg
+     - images/nike.jpg
+     - images/tv.jpg
+     - images/watch.jpg
+     - images/sunglasses.jpeg
+     - images/mug.jpeg
+     - images/keyboard.jpeg

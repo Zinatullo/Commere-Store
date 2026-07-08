@@ -1,3 +1,4 @@
+import 'package:commerce/pages/Favorite_Page.dart';
 import 'package:flutter/material.dart';
 
 class ProfileAppBar extends StatelessWidget {
@@ -56,7 +57,10 @@ class ProfileAppBar extends StatelessWidget {
                   color: Colors.grey[600],
                 ), // Изменил на белый, чтобы на сером фоне было видно!
                 onPressed: () {
-                  print('Нажали на избранное');
+                  Navigator.push(
+                    context, 
+                  MaterialPageRoute(builder: (context)=>const FavoritePage())
+                  );
                 }, // <-- onPressed находится ВНУТРИ IconButton, просто отделен запятой от icon
               ), // <-- Здесь закрылся IconButton
             ),

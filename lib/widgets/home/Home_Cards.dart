@@ -1,5 +1,8 @@
+import 'package:commerce/widgets/home/featured.dart';
+import 'package:commerce/widgets/home/mostPopular.dart';
 import 'package:flutter/material.dart';
-import '../../services/api.dart'; // Твой импорт сервиса
+import '../../services/api.dart';
+import '../../services/MarkerItems.dart'; // Убедись, что внутри класс называется MarkerItems
 
 class HomeCards extends StatefulWidget {
   const HomeCards({super.key});
@@ -9,76 +12,47 @@ class HomeCards extends StatefulWidget {
 }
 
 class _HomeCardsState extends State<HomeCards> {
-  // Создаем экземпляр твоего апи-сервиса
-  final ApiService _apiService = ApiService(); 
-  late Future<List<dynamic>> _productsFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    // Инициализируем запрос при старте виджета
-    _productsFuture = _apiService.fetchProducts();
-  }
+  final ApiService apiService = ApiService();
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<dynamic>>(
-      future: _productsFuture,
+    return FutureBuilder<List<Markeritems>>(
+      future: apiService.fetchProducts(),
       builder: (context, snapshot) {
-        // 1. Пока данные грузятся — показываем крутилку
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(
-            child: Padding(
-              padding: EdgeInsets.all(20.0),
-              child: CircularProgressIndicator(),
-            ),
+            child: CircularProgressIndicator(color: Color.fromARGB(255, 132, 132, 132)),
           );
         }
 
-        // 2. Если прилетела ошибка (например, урл недоступен)
         if (snapshot.hasError) {
-          return Center(
-            child: Text(
-              'Ошибка: ${snapshot.error}',
-              style: const TextStyle(color: Colors.red),
-            ),
-          );
+          return Center(child: Text('Ошибка сервера: ${snapshot.error}'));
         }
-
-        // 3. Если данные пришли пустыми
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
-          return const Center(
-            child: Text('Нет доступных товаров'),
-          );
+          return const Center(child: Text('Товары не найдены'));
         }
 
-        // Данные успешно получены!
-        final products = snapshot.data!;
+        final allProducts = snapshot.data!;
 
-        // 4. Отрендеренный список
-        return ListView.builder(
-          // ==== КРИТИЧЕСКИ ВАЖНЫЕ СТРОКИ ДЛЯ COLUMN ====
-          shrinkWrap: true, // Заставляет ListView занять высоту только своих элементов, а не бесконечность
-          physics: const NeverScrollableScrollPhysics(), // Отключает внутренний скролл списка, так как скроллиться будет весь экран Home
-          // =============================================
-          itemCount: products.length,
-          itemBuilder: (BuildContext context, int index) {
-            final product = products[index];
+        // Разделяем логику данных здесь, а отображение отдаем виджетам
+        final featuredProducts = allProducts.take(6).toList();
+        final mostPopularProducts = allProducts.skip(6).take(6).toList();
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Первый блок: Избранные товары
+            FeaturedProducts(products: featuredProducts),
             
-            // Временная разметка карточки, пока не сделаешь красивый дизайн
-            return Card(
-              margin: const EdgeInsets.symmetric(vertical: 8),
-              child: ListTile(
-                leading: product['avatar'] != null 
-                    ? Image.network(product['avatar'], width: 50, errorBuilder: (context, error, stackTrace) => const Icon(Icons.image))
-                    : const Icon(Icons.shopping_bag),
-                title: Text(product['name'] ?? 'Без названия'),
-                subtitle: Text('${product['price'] ?? '0'} \$'),
-              ),
-            );
-          },
+            const SizedBox(height: 20), // Отступ между блоками
+            
+            // Второй блок: Популярные товары
+            MostPopularProducts(products: mostPopularProducts),
+          ],
         );
       },
     );
   }
 }
+
+// --- ВИДЖЕТ ДЛЯ FEATURED PRODUCTS ---

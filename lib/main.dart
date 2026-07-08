@@ -24,7 +24,7 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // УБРАЛИ const отсюда, так как тело (Home) содержит динамический слайдер!
+    // УБРАЛИ const отсюда, так как тело (Home) содержXC$RBVnui9,p.-[/0|/*-/*ит динамический слайдер!
     return Scaffold( 
       appBar: const Header(), // const можно оставить только тут, если AppBar статичен
       body: const Home(),    
