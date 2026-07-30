@@ -55,7 +55,6 @@ class _FavoritePageState extends State<FavoritePage> {
           : // Внутри Favorite_Page.dart вместо ListView.builder вставляем это:
 GridView.builder(
   padding: const EdgeInsets.all(16),
-  // Настройки сетки: 2 столбца, отступы по 16 пикселей между карточками
   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
     crossAxisCount: 2,          // Ровно 2 столбца
     crossAxisSpacing: 16,       // Отступ между столбцами по горизонтали
@@ -72,7 +71,7 @@ GridView.builder(
 
     final String cardImageUrl = (item.image_url != null && item.image_url.isNotEmpty)
         ? item.image_url
-        : 'images/default_product.png';
+        : 'images/error-img.jpeg';
 
     return ProductCard(
       imageUrl: cardImageUrl,

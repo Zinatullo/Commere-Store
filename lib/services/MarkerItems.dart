@@ -4,6 +4,7 @@ class Markeritems {
   final String title;
   final double rating;
   final String description;
+  // ignore: non_constant_identifier_names
   final String image_url;
   final List<String> sizes;
 
@@ -13,6 +14,7 @@ class Markeritems {
     required this.title,
     required this.rating,
     required this.description,
+    // ignore: non_constant_identifier_names
     required this.image_url,
     required this.sizes
   });

@@ -1,5 +1,4 @@
 import 'dart:async'; // Этот импорт нужен, чтобы работал Timer
-import 'dart:ui';
 import 'package:flutter/material.dart';
 
 // 1. Сам виджет. Наружная оболочка.

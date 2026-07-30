@@ -1,9 +1,13 @@
-import 'package:commerce/ui/home.dart';
+import 'package:commerce/pages/home.dart';
+import 'package:commerce/pages/registe_page.dart';
+import 'package:commerce/services/user_service.dart';
 import 'package:flutter/material.dart';
-import 'ui/Appbar.dart';
 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-void main() {
+  await UserService.loadUser();
+
   runApp(const MyApp());
 }
 
@@ -12,22 +16,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    final isRegistered = UserService.currentUser.value != null;
+
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
-    );
-  }
-}
-
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    // УБРАЛИ const отсюда, так как тело (Home) содержXC$RBVnui9,p.-[/0|/*-/*ит динамический слайдер!
-    return Scaffold( 
-      appBar: const Header(), // const можно оставить только тут, если AppBar статичен
-      body: const Home(),    
+      home: isRegistered ? const Home() : const RegisterPage(),
     );
   }
 }

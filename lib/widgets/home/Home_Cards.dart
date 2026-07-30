@@ -54,5 +54,3 @@ class _HomeCardsState extends State<HomeCards> {
     );
   }
 }
-
-// --- ВИДЖЕТ ДЛЯ FEATURED PRODUCTS ---
