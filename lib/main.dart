@@ -1,13 +1,7 @@
-import 'package:commerce/pages/home.dart';
-import 'package:commerce/pages/registe_page.dart';
-import 'package:commerce/services/user_service.dart';
 import 'package:flutter/material.dart';
+import 'package:commerce/pages/home.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  await UserService.loadUser();
-
+void main() {
   runApp(const MyApp());
 }
 
@@ -16,11 +10,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isRegistered = UserService.currentUser.value != null;
-
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: isRegistered ? const Home() : const RegisterPage(),
+      home: Home(),
     );
   }
 }

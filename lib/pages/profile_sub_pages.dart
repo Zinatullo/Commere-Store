@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:commerce/services/user_service.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 // 1. EDIT PROFILE
 class EditProfilePage extends StatefulWidget {
@@ -14,14 +15,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
   late TextEditingController _nameController;
   late TextEditingController _emailController;
   late TextEditingController _phoneController;
+  String? _selectedImagePath;
 
   @override
   void initState() {
     super.initState();
-    final currentUser = UserService.currentUser.value;
-    _nameController = TextEditingController(text: currentUser?.name ?? 'User');
-    _emailController = TextEditingController(text: currentUser?.email ?? 'user@gmail.com');
-    _phoneController = TextEditingController(text:  '+996 123 456 789');
+    final user = UserService.currentUser.value;
+    _nameController = TextEditingController(text: user.name);
+    _emailController = TextEditingController(text: user.email);
+    _phoneController = TextEditingController(text: '+996 123 456 789');
+    _selectedImagePath = user.imagePath;
   }
 
   @override
@@ -32,36 +35,46 @@ class _EditProfilePageState extends State<EditProfilePage> {
     super.dispose();
   }
 
-void _saveProfile() async {
-  final newName = _nameController.text.trim();
-  final newEmail = _emailController.text.trim();
-  final currentImagePath = UserService.currentUser.value?.imagePath;
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
-  // 1. Создаем экземпляр модели
-  final updatedUser = UserModel(
-    name: newName,
-    email: newEmail,
-    imagePath: currentImagePath,
-  );
-
-  // 2. Передаем ТОЛЬКО модель в ваш сервисный метод
-  await UserService.saveUser(updatedUser);
-
-  if (mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Profile updated successfully!'),
-        backgroundColor: Color(0xFF6055D8),
-      ),
-    );
-    Navigator.pop(context);
+    if (pickedFile != null) {
+      setState(() {
+        _selectedImagePath = pickedFile.path;
+      });
+    }
   }
-}
+
+  void _saveProfile() {
+    final newName = _nameController.text.trim();
+    final newEmail = _emailController.text.trim();
+    final newPhone = _phoneController.text.trim();
+    final updatedUser = UserModel(
+      name: newName.isEmpty ? 'Guest' : newName,
+      email: newEmail.isEmpty ? 'guest@example.com' : newEmail,
+      phone: newPhone.isEmpty ? '996 123 456 789' : newPhone,
+      imagePath: _selectedImagePath,
+    );
+
+    UserService.saveUser(updatedUser);
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Profile updated successfully!'),
+          backgroundColor: Color(0xFF6055D8),
+        ),
+      );
+      Navigator.pop(context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final imagePath = UserService.currentUser.value?.imagePath;
-    final hasLocalImage = imagePath != null && imagePath.isNotEmpty && File(imagePath).existsSync();
+    final hasLocalImage = _selectedImagePath != null &&
+        _selectedImagePath!.isNotEmpty &&
+        File(_selectedImagePath!).existsSync();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -94,26 +107,29 @@ void _saveProfile() async {
         child: Column(
           children: [
             const SizedBox(height: 10),
-            Stack(
-              alignment: Alignment.bottomRight,
-              children: [
-                CircleAvatar(
-                  radius: 50,
-                  backgroundColor: const Color(0xFFF8F7F7),
-                  backgroundImage: hasLocalImage ? FileImage(File(imagePath)) : null,
-                  child: !hasLocalImage
-                      ? const Icon(Icons.person, size: 55, color: Color(0xFF9E9E9E))
-                      : null,
-                ),
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF6055D8),
-                    shape: BoxShape.circle,
+            GestureDetector(
+              onTap: _pickImage,
+              child: Stack(
+                alignment: Alignment.bottomRight,
+                children: [
+                  CircleAvatar(
+                    radius: 50,
+                    backgroundColor: const Color(0xFFF8F7F7),
+                    backgroundImage: hasLocalImage ? FileImage(File(_selectedImagePath!)) : null,
+                    child: !hasLocalImage
+                        ? const Icon(Icons.person, size: 55, color: Color(0xFF9E9E9E))
+                        : null,
                   ),
-                  child: const Icon(Icons.camera_alt, color: Colors.white, size: 16),
-                ),
-              ],
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFF6055D8),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(Icons.camera_alt, color: Colors.white, size: 16),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 32),
             _buildInputField(
@@ -232,13 +248,13 @@ class ContactPage extends StatelessWidget {
             _buildContactCard(
               icon: Icons.phone_rounded,
               title: 'Phone Number',
-              subtitle: '+1 (800) 123-4567',
+              subtitle: '+996 123 456 789',
             ),
             const SizedBox(height: 12),
             _buildContactCard(
               icon: Icons.location_on_rounded,
               title: 'Office Location',
-              subtitle: '742 Evergreen Terrace, Springfield',
+              subtitle: 'Lenin street 316',
             ),
           ],
         ),

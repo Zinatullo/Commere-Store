@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class UserModel {
   final String name;
@@ -9,47 +8,36 @@ class UserModel {
   UserModel({
     required this.name,
     required this.email,
-    this.imagePath,
+    this.imagePath, required String phone,
   });
 }
 
 class UserService {
-  static const _keyName = 'user_name';
-  static const _keyEmail = 'user_email';
-  static const _keyImagePath = 'user_image_path';
+  // Начальный пользователь-гость
+  static final UserModel _guestUser = UserModel(
+    name: 'Guest',
+    email: 'guest@example.com',
+    phone: '+996 123 456 789',
+    imagePath: null,
+  );
 
-  static final ValueNotifier<UserModel?> currentUser = ValueNotifier(null);
+  // Хранилище всех сохраненных вариантов профиля в оперативной памяти
+  static final List<UserModel> userHistory = [_guestUser];
 
-  // Принимаем ТОЛЬКО модель — никаких дублирующих name, email!
-  static Future<void> saveUser(UserModel user) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_keyName, user.name);
-    await prefs.setString(_keyEmail, user.email);
-    if (user.imagePath != null) {
-      await prefs.setString(_keyImagePath, user.imagePath!);
-    }
+  // Реактивная переменная (всегда не null!)
+  static final ValueNotifier<UserModel> currentUser = ValueNotifier<UserModel>(_guestUser);
 
+  // Метод сохранения
+  static void saveUser(UserModel user) {
+    userHistory.add(user);
     currentUser.value = user;
   }
-
-  static Future<void> loadUser() async {
-    final prefs = await SharedPreferences.getInstance();
-    final name = prefs.getString(_keyName);
-    final email = prefs.getString(_keyEmail);
-    final imagePath = prefs.getString(_keyImagePath);
-
-    if (name != null && email != null) {
-      currentUser.value = UserModel(
-        name: name,
-        email: email,
-        imagePath: imagePath,
-      );
-    }
+  static  void logout(){
+    currentUser.value = UserModel(name: 'Guest', email: 'guest@example.com',phone: '+996 123 456 789');
   }
 
-  static Future<void> logout() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
-    currentUser.value = null;
+  // Метод сброса
+  static void resetToGuest() {
+    currentUser.value = _guestUser;
   }
 }

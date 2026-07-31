@@ -146,7 +146,7 @@ class SettingsPage extends StatelessWidget {
                   // Кнопка Sign Out
                   TextButton(
                     onPressed: () async {
-                      await UserService.logout();
+                      UserService.logout();
                       if (context.mounted) {
                         Navigator.pushAndRemoveUntil(
                           context,
@@ -228,7 +228,7 @@ return Padding(
       child: Material(
         color: const Color(0xffF8F7F7),
         borderRadius: BorderRadius.circular(16.0),
-        clipBehavior: Clip.antiAlias, // Зажимает анимацию нажатия в рамки скругления
+        clipBehavior: Clip.antiAlias,
         child: ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 2.0),
           leading: Icon(icon, color: const Color(0xFF2B2B2B), size: 24),

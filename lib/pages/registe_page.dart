@@ -14,6 +14,7 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
+  final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   
   String? _selectedImagePath;
@@ -31,9 +32,10 @@ class _RegisterPageState extends State<RegisterPage> {
     }
   }
 
-  void _submitRegister() async {
+  void _submitRegister()  {
     final name = _nameController.text.trim();
     final email = _emailController.text.trim();
+    final phone = _phoneController.text.trim();
 
     if (name.isEmpty || email.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -43,10 +45,11 @@ class _RegisterPageState extends State<RegisterPage> {
     }
 
     // Сохраняем пользователя локально
-await UserService.saveUser(
+ UserService.saveUser(
   UserModel(
     name: name,
     email: email,
+    phone: phone,
     imagePath: _selectedImagePath,
   ),
 );
